@@ -1,0 +1,43 @@
+
+name: Spring Boot Scheduler Execution
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduler-execution
+  cancel-in-progress: true
+
+jobs:
+  run-schedulers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build Application
+        run: mvn clean package -DskipTests
+
+      - name: Run Spring Boot Schedulers
+        run: |
+          java -jar target/bms-layout-api-1.0.0.jar &
+          APP_PID=$!
+
+          echo "Application started with PID: $APP_PID"
+
+          sleep 14400
+
+          echo "Four hours completed"
+          kill $APP_PID || true
