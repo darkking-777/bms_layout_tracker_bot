@@ -1,0 +1,23 @@
+$showUrl = "https://in.bookmyshow.com/movies/HYD/seat-layout/ET00526336/ALUC/8032/20261220"
+curl.exe "https://services-in.bookmyshow.com/doTrans.aspx" `
+  -X POST `
+  -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36" `
+  -H "Referer: $showUrl" `
+  -H "Origin: https://in.bookmyshow.com" `
+  -H "Content-Type: application/x-www-form-urlencoded; charset=UTF-8" `
+  -H "Accept: application/json, text/plain, */*" `
+  --data-urlencode "strCommand=GETSEATLAYOUT" `
+  --data-urlencode "strAppCode=WEB" `
+  --data-urlencode "strVenueCode=ALUC" `
+  --data-urlencode "lngTransactionIdentifier=0" `
+  --data-urlencode "strParam1=8032" `
+  --data-urlencode "strParam2=WEB" `
+  --data-urlencode "strParam3=" `
+  --data-urlencode "strParam4=" `
+  --data-urlencode "strParam5=Y" `
+  --data-urlencode "strParam6=" `
+  --data-urlencode "strParam7=" `
+  --data-urlencode "strParam8=" `
+  --data-urlencode "strParam9=" `
+  --data-urlencode "strParam10=" `
+  --data-urlencode "strFormat=json"
